@@ -1,0 +1,145 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Professional Scientific Calculator</title>
+  <!-- Modern Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js for Graphing -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+
+  <div class="bg-glow"></div>
+  
+  <header class="navbar">
+    <div class="logo-area">
+      <div class="logo">Calc<span>Pro</span></div>
+      <span class="subtitle">Professional Scientific Calculator</span>
+    </div>
+    <nav class="nav-menu">
+      <button class="menu-btn active">Calculator</button>
+      <button class="menu-btn">Converter</button>
+      <button class="menu-btn">Formulas</button>
+    </nav>
+    <div class="nav-actions">
+      <div class="angle-switch">
+        <button id="deg-btn" class="angle-btn active">DEG</button>
+        <button id="rad-btn" class="angle-btn">RAD</button>
+      </div>
+      <button id="theme-toggle" class="theme-icon" aria-label="Toggle Theme"><i data-lucide="moon" id="theme-icon"></i></button>
+    </div>
+  </header>
+
+  <div class="dashboard-grid">
+    <aside class="sidebar">
+      <section class="history-panel" id="history-panel">
+        <div class="history-header">
+          <h3>History</h3>
+          <button id="clear-history" class="text-btn">Clear All</button>
+        </div>
+        <ul id="history-list">
+          <li class="empty-msg">No recent activity</li>
+        </ul>
+      </section>
+
+      <section class="formula-panel">
+        <div class="formula-header">
+          <h3>Quick Formulas</h3>
+          <span>Reference</span>
+        </div>
+        <ul class="formula-list">
+          <li><strong>Area</strong> = πr²</li>
+          <li><strong>Circumference</strong> = 2πr</li>
+          <li><strong>Quadratic</strong> = (-b ± √(b²-4ac)) / 2a</li>
+          <li><strong>Logarithms</strong> = log<sub>10</sub>(x), ln(x)</li>
+          <li><strong>Trigonometry</strong> = sin(x), cos(x), tan(x)</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="main-content">
+      <div class="calculator-card">
+        <div class="display-section">
+          <div class="waveform"></div>
+          <input type="text" id="screen" class="expression-view" placeholder="0" readonly aria-label="Input field">
+          <div id="result-preview" class="result-view"></div>
+        </div>
+        
+        <div class="memory-strip">
+          <button class="mem-btn" data-value="MC">MC</button>
+          <button class="mem-btn" data-value="MR">MR</button>
+          <button class="mem-btn" data-value="M+">M+</button>
+          <button class="mem-btn" data-value="M-">M-</button>
+          <button class="mem-btn" data-value="MS">MS</button>
+        </div>
+
+        <div class="calc-grid">
+        <!-- Sci Row 1 -->
+        <button class="btn sci-func" data-value="sin(">sin</button>
+        <button class="btn sci-func" data-value="cos(">cos</button>
+        <button class="btn sci-func" data-value="tan(">tan</button>
+        <button class="btn danger" data-value="AC">AC</button>
+        <button class="btn danger" data-value="DEL" title="Delete"><i data-lucide="backspace"></i></button>
+
+        <!-- Sci Row 2 -->
+        <button class="btn sci-func" data-value="log(">log</button>
+        <button class="btn sci-func" data-value="ln(">ln</button>
+        <button class="btn sci-func" data-value="!">x!</button>
+        <button class="btn sci-func" data-value="(">(</button>
+        <button class="btn sci-func" data-value=")">)</button>
+
+        <!-- Sci Row 3 -->
+        <button class="btn sci-func" data-value="√(">√</button>
+        <button class="btn sci-func" data-value="∛(">∛</button>
+        <button class="btn sci-func" data-value="^">x<sup>y</sup></button>
+        <button class="btn sci-func" data-value="π">π</button>
+        <button class="btn sci-func" data-value="e">e</button>
+
+        <!-- Main Layout -->
+        <button class="btn num" data-value="7">7</button>
+        <button class="btn num" data-value="8">8</button>
+        <button class="btn num" data-value="9">9</button>
+        <button class="btn operator" data-value="%">%</button>
+        <button class="btn operator" data-value="*">×</button>
+
+        <button class="btn num" data-value="4">4</button>
+        <button class="btn num" data-value="5">5</button>
+        <button class="btn num" data-value="6">6</button>
+        <button class="btn num" data-value="00">00</button>
+        <button class="btn operator" data-value="-">−</button>
+
+        <button class="btn num" data-value="1">1</button>
+        <button class="btn num" data-value="2">2</button>
+        <button class="btn num" data-value="3">3</button>
+        <button class="btn num" data-value=".">.</button>
+        <button class="btn operator" data-value="+">+</button>
+
+        <button class="btn num btn-zero" data-value="0">0</button>
+        <button class="btn operator" data-value="/">÷</button>
+        <button class="btn equal" id="equals-btn">=</button>
+      </div>
+
+      <div class="graph-panel">
+        <div class="graph-header">
+          <div>
+            <h3>Function Plotter</h3>
+            <p>Enter an expression containing <code>x</code>, then press Plot.</p>
+          </div>
+          <button id="plot-btn" class="text-btn">Plot Function</button>
+        </div>
+        <div class="chart-container">
+          <canvas id="graphCanvas"></canvas>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
